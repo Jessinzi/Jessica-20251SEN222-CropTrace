@@ -5,6 +5,7 @@ Group: Group B
 Project Name: CropTrace
 */
 SET SERVEROUTPUT ON;
+SET DEFINE OFF; -- This turns off the & prompt!
 
 DECLARE
     v_score NUMBER;
@@ -20,7 +21,7 @@ BEGIN
     v_score := fn_calculate_risk_score(v_test_batch);
     DBMS_OUTPUT.PUT_LINE('1. Risk Score: ' || v_score);
     
-    -- 2. Test Spoilage Validity Function (Edge & Invalid Cases)
+    -- 2. Test Spoilage Validity Function (Edge and Invalid Cases)
     v_validity := fn_is_valid_spoilage(105);
     DBMS_OUTPUT.PUT_LINE('2a. Spoilage 105% is: ' || v_validity || ' (Invalid Case)');
     v_validity := fn_is_valid_spoilage(50);
