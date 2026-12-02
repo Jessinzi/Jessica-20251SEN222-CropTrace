@@ -12,11 +12,11 @@ CREATE OR REPLACE FUNCTION fn_calculate_risk_score (
     v_delay    logistics.transport_delay_hrs%TYPE := 0;
     v_score    NUMBER;
 BEGIN
-    -- Look up spoilage and delay
-    SELECT NVL(spoilage_loss_pct, 0) INTO v_spoilage
+    -- Look up spoilage and delay (Using MAX to handle duplicates)
+    SELECT NVL(MAX(spoilage_loss_pct), 0) INTO v_spoilage
     FROM quality_check WHERE batch_id = p_batch_id;
     
-    SELECT NVL(transport_delay_hrs, 0) INTO v_delay
+    SELECT NVL(MAX(transport_delay_hrs), 0) INTO v_delay
     FROM logistics WHERE batch_id = p_batch_id;
 
     -- Calculate risk score (Spoilage weight 2x delay)
