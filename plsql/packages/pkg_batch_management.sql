@@ -44,7 +44,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_batch_management AS
         END IF;
         
         UPDATE batch SET yield_quantity_kg = p_new_yield WHERE batch_id = p_batch_id;
-        COMMIT;
+        -- No COMMIT here! The calling program handles the transaction.
     EXCEPTION
         WHEN OTHERS THEN
             RAISE_APPLICATION_ERROR(-20011, 'Error updating yield: ' || SQLERRM);
