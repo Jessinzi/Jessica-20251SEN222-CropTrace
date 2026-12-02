@@ -1,7 +1,7 @@
 /*
 Name: Jessica Ishimwe
 Student ID: 20251SEN222
-Group: Group 1
+Group: Group B
 Project Name: CropTrace
 */
 
