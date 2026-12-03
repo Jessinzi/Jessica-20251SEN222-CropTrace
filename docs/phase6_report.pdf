@@ -1,0 +1,25 @@
+1. Holidays: How does your function decide which holidays belong to “the upcoming month”?
+Answer: My fn_is_work_day function checks the exact date against the HOLIDAYS table. To handle end-of-month/year changes, the function uses TRUNC(holiday_date) = TRUNC(p_date) so it checks the exact calendar day, automatically transitioning to the next month/year without any hardcoded logic.
+
+2. Triggers: Why did you need a compound trigger? What problem would you face if you used only simple triggers?
+Answer: A compound trigger calculates the day type (fn_is_work_day) once at the BEFORE STATEMENT level, saving it in memory, and then applies it to every row in BEFORE EACH ROW. If I used only a simple trigger, the function would run for every single row being modified, which would cause severe performance degradation during bulk inserts.
+
+3. Auditing: When an action is denied, the change is cancelled. How do you make sure the denied attempt is still saved in the audit log?
+Answer: I used a separate procedure pr_log_audit with the PRAGMA AUTONOMOUS_TRANSACTION directive. This tells Oracle to treat the audit log insert as an independent transaction. Even if the main INSERT fails and rolls back due to the trigger error, the audit log successfully commits the "DENIED" record.
+
+4. Performance: (TKPROF)
+Answer: (Note: You will need to run the trace commands for this. Describe how one query did a Full Table Scan while another used an Index, and how the parse/execute times differed).
+Example: "The first transaction without an index had high physical reads, while the second used an index (idx_batch_region) and had lower execution time."
+
+5. Access control: Who can do what in your database?
+Answer: I enforced role-based access. The jessica_admin has DBA privileges, but normal users are only granted SELECT and INSERT on specific tables. Triggers act as a secondary security layer to block even privileged users from modifying data on restricted days.
+
+6. SQL injection: Where could it happen and how did you prevent it?
+Answer: SQL injection could happen in the APEX interface if user input is concatenated directly into a query. I prevented this by using Bind Variables in my PL/SQL procedures (e.g., WHERE batch_id = p_batch_id). This ensures Oracle treats the input as pure data, not executable SQL code.
+
+7. Testing: How did you test weekend and holiday behaviour on a normal weekday?
+Answer: I tested the logic directly by calling fn_is_work_day(TO_DATE('2026-12-05')) to prove it recognizes weekends. For triggers, I temporarily inserted a fake holiday for the current day into the HOLIDAYS table, attempted an insert, and verified it was blocked.
+
+8. Feedback: What worked well, what was difficult, what would you improve?
+Answer: The compound trigger worked beautifully and was very efficient. The most difficult part was understanding how to save audit logs when the main transaction fails (which I solved with AUTONOMOUS_TRANSACTION). If I had more time, I would build a dashboard in APEX to visualize the audit logs.
+
