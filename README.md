@@ -51,7 +51,7 @@ distribution — and enforces supply-chain business rules.
 | Personal data | None — no personally identifiable information |
 | Dataset Card |  [View Data Card](data/dataset_card.md) |
 
-[The raw CSV](data/raw/agri_supplychain_resilience.csv) `data/raw/agri_supplychain_resilience.csv`.
+[The raw CSV](data/raw/agri_supplychain_resilience.csv) 
 
 The dataset supplies the core operational facts (batches, crops, regions,
 quantities, transport delays, spoilage, quality grades). Supporting
@@ -71,29 +71,31 @@ can operate on the real data.
 *   **Data Dictionary:** [View Data Dictionary](docs/design/data_dictionary.md)
 
 
-## 6. Planned PL/SQL Features
-| Feature                | Where it is used                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Procedures**         | `record_shipment`, `record_quality_check`, `build_delivery_schedule` — called by the interface when a user submits a form or clicks Build Schedule                                                                                                                                                                                                                                                                                               |
-| **Functions**          | `get_batch_risk_score(batch_id)` — combines spoilage percentage and transport delay into one priority score; `get_storage_utilisation(location)` — returns % of capacity used                                                                                                                                                                                                                                                                    |
-| **Cursors**            | Loop through batches ordered by risk score to assign drivers in `build_delivery_schedule`                                                                                                                                                                                                                                                                                                                                                        |
-| **Packages**           | `pkg_supply_chain` (shipment/storage/quality procedures) and `pkg_automation` (risk scoring, scheduling, alert helpers)                                                                                                                                                                                                                                                                                                                          |
-| **Triggers**           | `trg_spoilage_alert` — inserts into `ALERTS` when a quality check exceeds the spoilage threshold or falls below the accepted grade; `trg_storage_capacity_alert` — inserts into `ALERTS` when a storage location exceeds 90% capacity; `trg_driver_load_check` — rejects a schedule entry that exceeds the driver's per-cycle cap; `trg_audit` — writes to `AUDIT_LOG`; `trg_reject_invalid_quantity` — blocks zero/negative shipment quantities |
-| **Exception handling** | Custom exceptions for invalid quantity, missing batch, storage over capacity, driver over limit                                                                                                                                                                                                                                                                                                                                                  |
-| **Restriction rule**   | A trigger prevents recording a shipment with zero or negative quantity                                                                                                                                                                                                                                                                                                                                                                           |
+## 6. How to Run This Project
+If you are running this project from scratch, follow these steps in order:
+1. **Create the PDB:** Run `database/setup/01_create_pdb.sql` as SYSDBA.
+2. **Create User & Tablespaces:** Run `02_create_user.sql` and `03_tablespaces.sql`.
+3. **Build Tables:** Run `database/ddl/01_create_tables.sql` and `02_constraints.sql`.
+4. **Load Data:** Use SQL*Loader to load the CSV into staging, then run `05_staging_load.sql`, `06_clean.sql`, and `07_load_tables.sql`.
+5. **Run PL/SQL:** Compile the scripts in `plsql/functions/`, `plsql/procedures/`, and `plsql/packages/`.
+6. **Run Tests:** Execute scripts in the `tests/` folder to verify constraints, transactions, and triggers.
 
-## 7. Repository Structure
-```
-Jessica-20251SEN222-CropTrace/
-├── README.md
-├── data/raw/            # raw Kaggle CSV
-├── docs/research/       # research_log.md and sources
-├── sql/                 # CREATE scripts, PL/SQL objects
-├── innovation/          # APEX app / Streamlit files and documentation
-└── presentation/        # 10–12 slide Phase 0 deck
-```
+## 7. PL/SQL, Triggers, and Security
+*   **PL/SQL:** The system uses 3 procedures, 3 functions, and a package (`pkg_batch_management`) to calculate risk scores, apply discounts, and validate data. Bulk processing is handled via explicit cursors.
+*   **Triggers & Security:** A compound trigger and a simple trigger enforce a strict security rule: employees cannot modify data on weekdays or holidays. 
+*   **Auditing:** An autonomous transaction procedure (`pr_log_audit`) records every allowed and denied attempt in the `audit_log` table, ensuring compliance even when actions fail.
+
+## 8. Innovation
+*   **Tool Used:** Oracle APEX (User Interface)
+*   **Documentation:** [View Innovation Folder](innovation/README.md)
+*   **Description:** A live web application connected to the PDB. Clerks use forms that call the PL/SQL procedures, and managers can view a dashboard of security alerts generated by triggers.
+
+## 9. Data Pipeline, Challenges, and Future Work
+*   **Pipeline Diagram:** [View Pipeline Diagram](docs/pipeline/data_pipeline.png)
+*   **Challenges:** Real-world CSV data had issues (duplicate `batch_id`s, text in numeric columns). I solved this by creating a staging table and using Oracle's `DEFAULT NULL ON CONVERSION ERROR` to safely clean and load the data without crashing the database.
+*   **Future Work:** In the future, I would integrate IoT temperature sensors to automatically update spoilage data, and build a live Grafana dashboard for logistics tracking.
 ---
-## 8. References (APA)
+## 10. References (APA)
 
 1. Kamble, S. S., Gunasekaran, A., & Gawankar, S. A. (2020). Achieving
    sustainable performance in a data-driven agriculture supply chain: A
