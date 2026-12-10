@@ -63,7 +63,7 @@ can operate on the real data.
 ---
 ## 4. Business Process (Phase I)
 *   **Tool Used:** draw.io
-*   **Published Diagram :**[View Business Process diagram](docs/bussiness_process/Bussiness_process_diagram.drawio.pdf)
+*   **Published Diagram :** [View Business Process diagram](docs/bussiness_process/Bussiness_process_diagram.drawio.pdf)
 *   **Documentation:** [View Business Process Explanation](docs/bussiness_process/business_process_explanation.pdf)
 
 ## 5. Database Design (Phase II & IV)
