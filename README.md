@@ -51,7 +51,7 @@ distribution — and enforces supply-chain business rules.
 | Personal data | None — no personally identifiable information |
 | Dataset Card |  [View Data Card](data/dataset_card.md) |
 
-The raw CSV is stored in `data/raw/agri_supplychain_resilience.csv`.
+[The raw CSV](data/raw/agri_supplychain_resilience.csv) `data/raw/agri_supplychain_resilience.csv`.
 
 The dataset supplies the core operational facts (batches, crops, regions,
 quantities, transport delays, spoilage, quality grades). Supporting
