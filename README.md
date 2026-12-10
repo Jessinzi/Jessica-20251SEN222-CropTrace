@@ -46,9 +46,10 @@ distribution — and enforces supply-chain business rules.
 | Source | Kaggle |
 | Link | https://www.kaggle.com/datasets/ziya07/agrisupplychainresilience |
 | Size | 2,000 records (a focused sample of 300–500 will be loaded) |
-| Licence | Educational use permitted (see Kaggle page) |
+| Licence | Educational use permitted (Kaggle public dataset) |
 | Key fields | `region`, `crop_type`,`season`, `yield_quantity_kg`, `transport_delay_hours`, `storage_duration_days`,`spoilage_loss_%`, `quality_grade`, supply-chain stage |
 | Personal data | None — no personally identifiable information |
+| Dataset Card |  [View Data Card](data/dataset_card.md) |
 
 The raw CSV is stored in `data/raw/agri_supplychain_resilience.csv`.
 
