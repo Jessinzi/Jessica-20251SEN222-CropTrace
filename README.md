@@ -67,7 +67,7 @@ can operate on the real data.
 *   **Documentation:** [View Business Process Explanation](docs/bussiness_process/business_process_explanation.pdf)
 
 ## 5. Database Design (Phase II & IV)
-*   **ERD Image:** [View ERD](docs/design/erd.png)
+*   **ERD Image:** [View ERD](docs/design/erd.drawio.png)
 *   **Data Dictionary:** [View Data Dictionary](docs/design/data_dictionary.md)
 
 
