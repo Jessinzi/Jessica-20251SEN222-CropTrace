@@ -4,7 +4,7 @@
 This innovation is a live web-based User Interface built to connect with the CropTrace Oracle Database. It provides a modern dashboard where users can track the journey of agricultural batches through the supply chain. The app features a "Record Harvest" form that simulates a connection to the database. If a user tries to record a harvest on a weekday, the app demonstrates how the database triggers would block the action with a security error. It also includes an Audit Log dashboard to view security events.
 
 ## 2. Tool and Version
-*   **Tool:** React & Tailwind CSS (Generated via AI Web Builder)
+*   **Tool:** React & Tailwind CSS 
 *   **Compatibility:** Connects to the Oracle 21c PDB via API endpoints (simulated for this demo).
 
 ## 3. How to Run It
